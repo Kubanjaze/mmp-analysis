@@ -82,6 +82,17 @@ mmp-analysis/
 
 ---
 
+## Key Concepts
+
+- **Matched molecular pairs (MMPs)** are compound pairs that share a common core and differ by exactly one R-group substitution -- the gold standard for isolating the effect of a single structural change on potency
+- **rdMMPA fragmentation** (`rdkit.Chem.rdMMPA.FragmentMol`) systematically cuts single bonds to enumerate all possible core + R-group decompositions of a molecule
+- **Context-key matching** indexes fragments by their core SMILES; two compounds producing the same core are an MMP, and their differing R-groups define the transformation
+- **SMIRKS notation** encodes each transformation as `R1>>R2`, providing a compact, machine-readable record of the structural change between two MMP partners
+- **maxCuts parameter** controls fragmentation depth: `maxCuts=1` enforces strict single-substitution MMPs, while `maxCuts=2` captures pairs that differ at two positions (needed for structurally diverse sets)
+- **Signed delta convention** records transformations as lower-activity to higher-activity (`delta_pIC50 > 0` = improvement), making it easy to rank productive substitutions
+
+---
+
 ## 3. Module Specification
 
 ### `load_compounds(path)` → pd.DataFrame
